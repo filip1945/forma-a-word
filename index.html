@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <title>Word Game</title>
+    <style>
+        body{
+            background: linear-gradient(135deg, #ffb347, #ffcc33);
+            font-family: 'Fredoka One', cursive;
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            gap: 30px;
+        }
+        #naslov{
+            font-size: 50px;
+            color:#fff;
+            text-shadow: 2px 2px #000;
+        }
+        #dadeni{
+            margin-top: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            color:#fff;
+        }
+        #bukvi{
+            font-size: 30px;
+            letter-spacing: 10px;
+        }
+        #vnes{
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 5px;
+            border: none;
+        }
+        #proveri{
+            padding: 10px 20px;
+            font-size: 20px;
+            border-radius: 5px;
+            border: none;
+            margin-left: 10px;
+            cursor: pointer;
+            background-color:#fff;
+            color:#ff6600;
+            font-weight: bold;
+        }
+        #vreme, #pogodoci{
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<h1 id="naslov">Form a word</h1>
+<div id="dadeni">
+    <p>Your letters are:</p>
+    <p id="bukvi"></p>
+</div>
+<br>
+<input type="text" id="vnes"> <button onclick="proverka()" id="proveri">Check</button>
+<p>Time left: <span id="vreme"></span> </p>
+<p>Your points: <span id="pogodoci"></span></p>
+<script>
+    var bukvi = document.getElementById("bukvi");
+    var i =0;
+    var azbuka = ["A","B","C","D","E","F","G","H","I","J","K","L","M",
+        "N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+
+    while (i<10){
+        var index = Math.floor(Math.random()*azbuka.length);
+        bukvi.innerHTML += `${azbuka[index]} `;
+        i++;
+    }
+    var vreme = document.getElementById("vreme");
+    var sekundi = 60;
+    vreme.innerHTML = sekundi;
+    var pogodoci = 0;
+    document.getElementById("pogodoci").innerHTML = pogodoci;
+
+    var timer = setInterval(() =>{
+        sekundi--;
+        vreme.innerHTML = sekundi;
+        if(sekundi == 0){
+            clearInterval(timer);
+            document.getElementById("vnes").disabled = true;
+            document.getElementById("proveri").disabled = true;
+            alert("Time is up! Your points: " + pogodoci);
+        }
+
+    }, 1000)
+
+    function proverka() {
+        var dict = [
+            "cat","dog","tree","house","book","apple","orange","play","run","jump",
+            "read","write","game","school","car","bike","mouse","phone","sun","moon",
+            "water","food","music","movie","film","computer","keyboard","screen","song",
+            "light","dark","flower","river","mountain","sky","star","planet","moonlight",
+            "garden","road","city","village","child","family","friend","teacher","student",
+            "work","study","sleep","dream","love","happy","sad","angry","laugh","cry",
+            "game","sport","soccer","basketball","tennis","swim","run","jump","dance",
+            "sing","write","read","listen","watch","travel","car","bus","train","plane"
+        ];
+
+        var vnesenZbor = document.getElementById("vnes").value.trim().toLowerCase();
+        if(dict.includes(vnesenZbor)) {
+            pogodoci++;
+            document.getElementById("pogodoci").innerHTML = pogodoci;
+            alert("Correct!");
+        } else {
+            alert("Incorrect!");
+        }
+        document.getElementById("vnes").value = "";
+    }
+</script>
+</body>
+</html>
